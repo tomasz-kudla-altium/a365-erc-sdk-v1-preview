@@ -526,13 +526,15 @@ column, select <strong>Assign &gt; Create Script</strong>.</p>
 <p>Suppose your design requires a nonblank <code>Voltage</code> parameter on U1. This script
 reports the component when the parameter is absent, null or blank. Change the
 designator to match the component your rule applies to.</p>
-<pre><code class="language-python">from altium_api.v1 import ValidationResult, load_project_data
+<pre><code class="language-python">from altium_api.v1 import ValidationResult, load_design_data
 
 
 def onExecute(context, input_parameters):
-    project = load_project_data(context, input_parameters)
+    project = load_design_data(context, input_parameters)
     result = ValidationResult()
-    for component in project.schematic_model.components:
+    if project.schematic_model is None:
+        return result
+    for component in project.schematic_model.components or ():
         if component.designator != &quot;U1&quot;:
             continue
         has_voltage = any(
@@ -610,7 +612,7 @@ when nothing matches, return the empty result.</p>
       document.querySelectorAll('.md-header__topic').forEach(function (topic) {
         var span = document.createElement('span');
         span.className = 'md-header-build-date';
-        span.textContent = 'Built: 2026-11-20 14:43 UTC';
+        span.textContent = 'Built: 2026-11-27 12:58 UTC';
         topic.appendChild(span);
       });
     });
